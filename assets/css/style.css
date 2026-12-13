@@ -20,13 +20,19 @@ a { color: inherit; text-decoration: none; }
 button, input { font: inherit; color: inherit; }
 button { border: none; padding: 0; background: none; cursor: pointer; }
 button:disabled { opacity: .4; cursor: default; }
-/* The bright leaf tip is the click point on both cursors. */
+/* Inline the two tiny PNGs so navigation and hover never wait for a cursor request.
+   The leaf tip is the hotspot. The originals live in assets/images/grape*.png. */
 @media (any-pointer: fine) and (forced-colors: none) {
-  html { cursor: url("../images/grape.png") 1 1, auto; }
-  html a[href], html button:enabled, html .post-content summary {
-    cursor: url("../images/grape-link.png") 1 1, pointer;
+  html {
+    --grape: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAABQUlEQVR4nMWWzQ3CMAyFO4Qn4NARugDKCOzBDLmxB3NUvTAC587RU1BKI5nIduL8FEtPSE2a99U8QwcYJ8dpOKNgnByuxa27TgMCBiBWCqYYGI7N3uT2eu7iIDAMdU5qjwixIACsnG4E4fvUABAdwIkCofapMwONAIpDC0wrJZnLnZTKOK4YgDMJa/PD/agJAKBOcCbh+rZ+Ra1XdccIJhiKArDXd313jGBCHa7tjgpgJkyo6/GTS90pBrDHAf4zBSDdnwVgBRNKEoBfC0oCGMFACliqOyqAmQlXyfjF5iyAyTCQAiZ1Rv3kW6aB9odJ3fo5E6D76FkhYKeMnhXGr8no+aJSGx/Cff/Vo4eLG51UyCTwon9CQ7RYChkFUf1+4Cs3ZF3ekHw1C1lpmdYhKwEwLUNWA2J7hGxQAHQJ2T/rAzmuMKEyuqmDAAAAAElFTkSuQmCC") 1 1;
+    --grape-link: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAABXUlEQVR4nMWWMW7DMAxFfQidIRcokJt06Bl4o6zNqLmzl57DU3YvGTKpkBMBqvxJipLcEvgIIEfi8/dn4smdzoHTNLjC/Wt/pjudQ15zWDYdAWQCmAtpMBpw3gNunMMS3r+vmziIHAYBoO/Eu96U12tttzkB5KpxIynfV+1ALHQAJwSCvodcghlINQpAyokK4AxORNHbBWrqKVcAcE3StfUz/NIQAJc5wTVJ64/lKXS9yx0SmuRQCMB/3PrdIaEJOtzqjglgBU3QennnkjvNAP51QPzUAKT9VQBeaIIkAcRrSSoACQ2kgGnumABWJlwt41c2ZwGoooEUMMkZ850/KhtYf5jM1q+VAIePnhcC9iej54XxGzJ6sVBqy0O45989enlxo6OFTAJv+ickYLEUMgQR13YvodaiypBxOgzAK89490reCkKNIRsKQB0h634EqbiQTUoNBaDRr+H/XT9MEUelCff8vQAAAABJRU5ErkJggg==") 1 1;
+    cursor: var(--grape), auto;
   }
-  .search, input, textarea, [contenteditable="true"], .post-content, .about-copy, .news-summary {
+  body, button:disabled { cursor: inherit; }
+  html a[href], html button:enabled, html .post-content summary {
+    cursor: var(--grape-link), var(--grape), pointer;
+  }
+  input[type="search"], .terminal-input, textarea, [contenteditable="true"] {
     cursor: text;
   }
 }
