@@ -4,18 +4,32 @@ title: 소개
 permalink: /about/
 ---
 <article class="about-page">
-  <header class="page-heading">
-    <img src="{{ '/assets/images/kyoho.svg' | relative_url }}" alt="" width="64" height="64">
-    <p class="eyebrow">ABOUT</p>
-    <h1>{{ site.author | escape }}</h1>
+  <header class="profile-heading">
+    <h1>{{ site.author | escape }} <span>구승모</span></h1>
+    <a class="about-github" href="https://github.com/{{ site.github_username | escape }}">GitHub ↗</a>
   </header>
   <div class="about-copy">
-    <p>구승모({{ site.author | escape }})입니다. 건국대학교 글로컬캠퍼스 컴퓨터공학과에 재학 중이며, 학술 소모임 <strong>seKUrity</strong>에 소속되어 있습니다. 현재 <strong>Knight Frontier 3기</strong>로 활동하고 있습니다.</p>
-    <p>제가 중요하게 생각하는 가치는 <strong>재미, 안정성, 일과 삶의 균형</strong>입니다. 재미있는 일에 몰입하며 성장하고 싶고, 그 재미를 오래 이어갈 수 있는 안정성과 새로운 경험을 할 여유도 소중하게 생각합니다.</p>
-    <p>소모임의 웹 해킹 커리큘럼과 HTB 스터디를 거치며 보안 공부에 흥미를 느끼기 시작했습니다. CTF 대회에 참가하면서는 문제를 푸는 것뿐 아니라, 풀이를 이해하고 제 말로 설명할 수 있는 기본기가 중요하다는 것을 배웠습니다.</p>
-    <p>현재 가장 재미있게 공부하는 분야는 모의해킹이며, 레드팀에도 관심이 있습니다. 아직 진로를 확정하지는 않았지만, 다양한 보안 분야를 경험하면서 제가 정말 하고 싶은 일을 찾아가고 싶습니다.</p>
-    <p>나이츠 프론티어에서는 결과에만 얽매이기보다 미션과 활동 자체에 집중하며, 후회 없이 경험을 쌓고 싶습니다. 주어진 공부를 따라가는 데서 나아가 부족한 부분을 스스로 찾고 공부할 주제를 정하는 사람이 되고 싶습니다. 이 블로그에는 그 과정에서 배운 내용과 시행착오를 기록하며, 제 생각을 다른 사람에게 명확하게 전달하는 글쓰기도 연습하려 합니다.</p>
+    <p>모의해킹을 공부하고 레드팀에 관심이 있습니다.</p>
+    <p>CTF 풀이와 보안 실습에서 겪은 시행착오를 기록합니다.</p>
   </div>
-  <a class="about-github" href="https://github.com/{{ site.github_username | escape }}">{% include icon.html name='github' %} GitHub에서 만나기 ↗</a>
+  <section class="profile-section" aria-labelledby="affiliations">
+    <h2 id="affiliations">소속</h2>
+    <dl class="affiliations">
+      <div><dt>학교</dt><dd>건국대학교 글로컬캠퍼스 <span>컴퓨터공학과</span></dd></div>
+      <div><dt>학술 소모임</dt><dd>seKUrity</dd></div>
+      <div><dt>대외활동</dt><dd>Knight Frontier <span>3기</span></dd></div>
+    </dl>
+  </section>
+  <section class="profile-section" aria-labelledby="awards">
+    <h2 id="awards">수상</h2>
+    <a class="award" href="{{ '/posts/chungbuk-hackathon-review/' | relative_url }}">
+      <span class="award-info">
+        <time datetime="2026-11">2026.11</time>
+        <strong>2026 충북 정보보호 해커톤 <span>(C-STRIKE)</span></strong>
+        <span>대학 부문 대상 · <span>과학기술정보통신부 장관상</span></span>
+      </span>
+      <span class="award-link">대회 후기 →</span>
+    </a>
+  </section>
   <a class="about-back" href="{{ '/' | relative_url }}#archive">← 전체 기록으로 돌아가기</a>
 </article>
