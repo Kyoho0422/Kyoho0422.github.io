@@ -1,41 +1,62 @@
 ---
 layout: default
 ---
-{% if page.security_news %}
 <article class="reading-layout">
-  <a class="reading-back" href="{{ '/news/' | relative_url }}">← 보안 뉴스로 돌아가기</a>
+  {% if page.security_news %}
+    <a class="reading-back" href="{{ '/news/' | relative_url }}">← 보안 뉴스로 돌아가기</a>
+  {% else %}
+    <a class="reading-back" href="{{ '/' | relative_url }}#archive">← 글 목록으로 돌아가기</a>
+  {% endif %}
+
   <header class="post-header">
-    <p class="eyebrow">SECURITY BRIEF</p>
-    <div class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time></div>
+    <div class="post-meta">
+      {% if page.security_news %}
+        <span class="eyebrow">SECURITY BRIEF</span>
+      {% else %}
+        {% for cat in page.categories %}
+          <a class="post-cat" href="{{ '/categories/' | relative_url }}#{{ cat | slugify }}">{{ cat | escape }}</a>
+        {% endfor %}
+      {% endif %}
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+    </div>
     <h1 class="post-title">{{ page.title | escape }}</h1>
+    {% unless page.security_news %}
+      {% if page.tags.size > 0 %}
+        <div class="post-tags">
+          {% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}
+        </div>
+      {% endif %}
+    {% endunless %}
   </header>
-  {% include news-source.html url=page.source_url %}
-  {% assign article_content = content | strip %}
-  {% if article_content != '' %}<div class="post-content">{{ content }}</div>{% endif %}
-</article>
-{% else %}
-<article class="reading-layout">
-  <a class="reading-back" href="{{ '/' | relative_url }}#archive">← 탐험 기록으로 돌아가기</a>
-  <header class="post-header"><p class="eyebrow">EXPLORATION LOG</p><div class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% for cat in page.categories %}<a class="post-cat" href="{{ '/categories/' | relative_url }}#{{ cat | slugify }}">{{ cat | escape }}</a>{% endfor %}</div><h1 class="post-title">{{ page.title | escape }}</h1>{% if page.tags.size > 0 %}<div class="post-tags">{% for tag in page.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</div>{% endif %}</header>
-  <div class="post-content">{{ content }}</div>
-  {% if page.url == '/posts/fuzzing-and-fuzzer-overview/' %}
-  <script src="{{ '/assets/js/glossary-jump.js' | relative_url }}" defer></script>
-  {% endif %}
-  {% assign technical_posts = site.posts | where_exp: 'post', 'post.security_news != true' %}
-  {% assign next_post = nil %}
-  {% assign previous_post = nil %}
-  {% for post in technical_posts %}
-    {% if post.url == page.url %}
-      {% assign previous_post = technical_posts[forloop.index] %}
-      {% break %}
+
+  {% if page.security_news %}
+    {% include news-source.html url=page.source_url %}
+    {% assign article_content = content | strip %}
+    {% if article_content != '' %}<div class="post-content">{{ content }}</div>{% endif %}
+  {% else %}
+    <div class="post-content">{{ content }}</div>
+    {% if page.url == '/posts/fuzzing-and-fuzzer-overview/' %}
+      <script src="{{ '/assets/js/glossary-jump.js' | relative_url }}" defer></script>
     {% endif %}
-    {% assign next_post = post %}
-  {% endfor %}
-  {% if previous_post or next_post %}
-  <nav class="post-nav" aria-label="이전 기술 글과 다음 기술 글">
-    {% if previous_post %}<a href="{{ previous_post.url | relative_url }}">← {{ previous_post.title | escape }}</a>{% else %}<span></span>{% endif %}
-    {% if next_post %}<a href="{{ next_post.url | relative_url }}">{{ next_post.title | escape }} →</a>{% endif %}
-  </nav>
+    {% assign technical_posts = site.posts | where_exp: 'post', 'post.security_news != true' %}
+    {% assign next_post = nil %}
+    {% assign previous_post = nil %}
+    {% for post in technical_posts %}
+      {% if post.url == page.url %}
+        {% assign previous_post = technical_posts[forloop.index] %}
+        {% break %}
+      {% endif %}
+      {% assign next_post = post %}
+    {% endfor %}
+    {% if previous_post or next_post %}
+      <nav class="post-nav" aria-label="이전 기술 글과 다음 기술 글">
+        {% if previous_post %}
+          <a rel="prev" href="{{ previous_post.url | relative_url }}"><span>← 이전 글</span>{{ previous_post.title | escape }}</a>
+        {% endif %}
+        {% if next_post %}
+          <a rel="next" href="{{ next_post.url | relative_url }}"><span>다음 글 →</span>{{ next_post.title | escape }}</a>
+        {% endif %}
+      </nav>
+    {% endif %}
   {% endif %}
 </article>
-{% endif %}

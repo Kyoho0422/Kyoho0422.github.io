@@ -1,4 +1,20 @@
 (() => {
+  const toggle = document.querySelector('.console-toggle');
+  const drawer = document.querySelector('.terminal-drawer');
+  const close = document.querySelector('.console-close');
+  const setConsole = (open) => {
+    if (!drawer || !toggle) return;
+    drawer.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) drawer.querySelector('input').focus();
+    else toggle.focus();
+  };
+  toggle?.addEventListener('click', () => setConsole(drawer.hidden));
+  close?.addEventListener('click', () => setConsole(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && drawer && !drawer.hidden) setConsole(false);
+  });
+
   const form = document.querySelector('.terminal-form');
   if (!form) return;
   const input = form.querySelector('.terminal-input');
@@ -30,15 +46,15 @@
     output.scrollTop = output.scrollHeight;
     outputTimer = setTimeout(clearOutput, 15000);
   };
-  input.addEventListener('input', () => {
-    input.style.width = `${Math.max(1, Math.min(input.value.length + 1, 30))}ch`;
-  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const command = input.value.trim();
     if (!command) return;
     input.value = '';
-    input.style.width = '1ch';
+    if (command === 'help') {
+      showOutput(command, 'ls          글 목록 보기\ncat 글 제목  글 열기\nclear       화면 지우기');
+      return;
+    }
     input.focus();
     if (command === 'clear') {
       clearTimeout(outputTimer);
@@ -50,7 +66,7 @@
       return;
     }
     const cat = command.match(/^cat\s+([\s\S]+)$/);
-    if (!cat) return;
+    if (!cat) return showOutput(command, 'help를 입력하면 사용법을 볼 수 있어요.');
     let requested = normalizeTitle(cat[1]);
     if ((requested.startsWith('"') && requested.endsWith('"')) || (requested.startsWith("'") && requested.endsWith("'"))) {
       requested = normalizeTitle(requested.slice(1, -1));
@@ -60,7 +76,7 @@
       return;
     }
     const post = posts.find((entry) => entry.title === requested);
-    if (!post) return;
+    if (!post) return showOutput(command, '이 제목의 글을 찾을 수 없어요.');
     const destination = new URL(post.url, window.location.href);
     if (destination.origin !== window.location.origin || !['http:', 'https:'].includes(destination.protocol)) return;
     window.location.assign(destination.href);

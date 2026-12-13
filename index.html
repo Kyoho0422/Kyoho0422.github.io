@@ -2,102 +2,75 @@
 layout: default
 ---
 {% assign archive_posts = site.posts | where_exp: 'post', 'post.security_news != true' %}
-{% assign latest_news = site.posts | where_exp: 'post', 'post.security_news == true' | first %}
-{% assign category_names = site.category_list %}
-{% for category in site.categories %}
-  {% assign category_posts = category[1] | where_exp: 'post', 'post.security_news != true' %}
-  {% if category_posts.size > 0 %}
-    {% assign category_name_array = category | slice: 0, 1 %}
-    {% assign category_names = category_names | concat: category_name_array %}
-  {% endif %}
-{% endfor %}
-{% assign category_names = category_names | uniq %}
-
-<header class="lobby-intro">
-  <p class="eyebrow"><span class="tiny-diamond" aria-hidden="true"></span> KOGUMO0422 / SECURITY ARCHIVE</p>
-  <h1>코구모의 보안 기록</h1>
-  <p class="intro-subtitle">보안 실습, 개발, 기술 문서를 읽고 검증한 과정을 정리합니다.</p>
+{% assign news_posts = site.posts | where_exp: 'post', 'post.security_news == true' %}
+{% include category-names.html %}
+<header class="hero">
+  <img src="{{ '/assets/images/kyoho-night.webp' | relative_url }}" fetchpriority="high" alt="" width="2172" height="724">
+  <div class="hero-copy">
+    <p class="eyebrow"><span aria-hidden="true">&gt;_</span> SECURITY NOTES</p>
+    <h1><span>{{ site.author | escape }}</span>의 보안 기록</h1>
+    <p class="subtitle">보안 실습, 개발, 기술 문서를 읽고 검증한 과정을 정리합니다.</p>
+  </div>
 </header>
-
-<section class="home-news" aria-labelledby="home-news-title">
-  <div>
-    <p class="eyebrow">SECURITY BRIEF</p>
-    <h2 id="home-news-title">보안 뉴스</h2>
-  </div>
-  <div class="home-news-preview">
-    {% if latest_news %}
-      <time datetime="{{ latest_news.date | date_to_xmlschema }}">{{ latest_news.date | date: '%Y.%m.%d' }}</time>
-      <p>{{ latest_news.title | escape }}</p>
-    {% else %}
-      <p>보안 이슈를 한 줄 요약과 X 원문으로 모읍니다.</p>
-    {% endif %}
-  </div>
-  <a class="text-button" href="{{ '/news/' | relative_url }}">뉴스 아카이브 <span aria-hidden="true">→</span></a>
-</section>
-
-<section class="select-layout" id="fields" aria-label="기록 분야 선택" tabindex="-1">
-  <div class="center-column">
-    <div class="champion-stage">
-      <div class="stage-copy">
-        <p class="eyebrow">CHAMPION SELECT</p>
-        <h2>분야별 기록</h2>
-        <p>관심 분야를 선택해 관련 글을 확인하세요.</p>
-        <span class="stage-category" id="stage-category">ALL FIELDS</span>
-      </div>
-      <div class="stage-art">
-        <img class="stage-image" id="stage-image" src="{{ '/assets/images/champions/splash-28.webp' | relative_url }}" alt="꿀잼 코그모 스플래시 아트" width="1600" height="944">
-      </div>
+<div class="archive-layout" id="archive">
+  <section class="archive-section" aria-labelledby="archive-title">
+    <div class="archive-heading">
+      <h2><span id="archive-title" tabindex="-1">최근 글</span><span class="total" aria-live="polite" id="archive-count">{{ archive_posts.size }}</span></h2>
+      <label class="search" hidden>
+        {% include icon.html name='search' %}
+        <input type="search" id="archive-search" placeholder="글 검색" autocomplete="off" aria-label="제목, 카테고리, 태그 검색" aria-keyshortcuts="/">
+        <kbd>/</kbd>
+      </label>
     </div>
-    <div class="pool-heading"><h3 id="field-heading">탐험 분야</h3><span class="micro">{{ category_names.size }} FIELDS</span></div>
-    <div class="champion-pool" role="group" aria-labelledby="field-heading">
-      {% for category_name in category_names %}
-      {% assign detail = site.data.category_details[category_name] %}
-      {% assign skin = detail.skin | default: 0 %}
-      {% assign category_posts = site.categories[category_name] | where_exp: 'post', 'post.security_news != true' %}
-      <button class="champion-card" type="button" data-pick="{{ category_name | escape }}" data-english="{{ detail.english | default: 'ARCHIVE' | escape }}" data-subtitle="{{ detail.subtitle | default: '분야별 학습 기록' | escape }}" data-description="{{ detail.description | default: '이 분야에서 배운 내용을 기록합니다.' | escape }}" data-splash="{{ '/assets/images/champions/splash-' | append: skin | append: '.webp' | relative_url }}" data-skin="{{ detail.skin_name | default: '코그모' | escape }}" aria-pressed="false">
-        <span class="card-art"><img src="{{ '/assets/images/champions/portrait-' | append: skin | append: '.webp' | relative_url }}" alt="" width="44" height="48"></span>
-        <span class="card-label"><span class="card-name">{{ category_name | escape }}</span><span class="count">{{ category_posts.size | default: 0 }}<span class="sr-only">개 글</span></span></span>
-        <span class="card-check" aria-hidden="true"></span>
-      </button>
+    <div class="filter-info" hidden>
+      <p id="filter-description"></p>
+      <button class="filter-button" id="show-all" type="button">필터 해제</button>
+    </div>
+    <ul class="post-list entries" id="archive-posts">
+      {% for post in archive_posts %}
+      <li data-post-categories="{{ post.categories | jsonify | escape }}" data-tags="{{ post.tags | join: ' ' | escape }}">
+        <a class="entry" href="{{ post.url | relative_url }}">
+          <span class="entry-art" aria-hidden="true">{% include post-art.html slug=post.slug %}</span>
+          <span class="entry-body">
+            <span class="entry-meta">
+              {% for category in post.categories %}<span class="entry-category">{{ category | escape }}</span>{% endfor %}
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+            </span>
+            <span class="entry-title">{{ post.title | escape }}</span>
+          </span>
+          {% include icon.html name='next' %}
+        </a>
+      </li>
       {% endfor %}
-    </div>
-  </div>
-  <aside class="summoner-panel" aria-labelledby="summoner-heading">
-    <div class="panel-heading"><h2 id="summoner-heading">소환사 정보</h2><span class="tiny-diamond" aria-hidden="true"></span></div>
-    <a class="summoner-profile" href="{{ '/about/' | relative_url }}">
-      <span class="avatar-ring"><img id="summoner-avatar" src="{{ '/assets/images/champions/portrait-28.webp' | relative_url }}" alt="꿀잼 코그모 프로필" width="42" height="42"></span>
-      <span><strong>Kogumo0422</strong><span class="summoner-tag">구승모 · 프로필 보기 ↗</span></span>
-    </a>
-    <div class="selected-field" aria-live="polite">
-      <p class="eyebrow">선택한 분야</p>
-      <h3 id="selected-title">전체 기록</h3>
-      <p class="field-subtitle" id="selected-subtitle">분야별 학습 기록</p>
-      <p class="field-description" id="selected-description">모든 분야의 실습과 학습 기록을 확인할 수 있습니다.</p>
-    </div>
-    <div class="loadout"><p class="micro">MY LOADOUT</p><div class="loadout-items"><span class="loadout-item"><span class="loadout-key">Q</span><span>관찰</span></span><span class="loadout-item"><span class="loadout-key">W</span><span>분석</span></span><span class="loadout-item"><span class="loadout-key">E</span><span>기록</span></span><button class="loadout-item share-trigger" type="button" aria-label="현재 페이지 링크 복사" title="현재 페이지 링크 복사"><span class="loadout-key">R</span><span>공유</span></button></div><p class="share-status" role="status" aria-live="polite"></p></div>
-    <a class="lock-in" id="lock-in" href="#archive-title" hidden><span>선택한 분야 글로 이동</span><span aria-hidden="true">↓</span></a>
+    </ul>
+    <nav class="archive-pagination" aria-label="기록 목록 페이지" hidden>
+      <button class="filter-button" id="archive-prev" type="button">← 이전</button>
+      <span id="archive-page-status" role="status" aria-atomic="true"></span>
+      <button class="filter-button" id="archive-next" type="button">다음 →</button>
+    </nav>
+    <div class="archive-empty" id="archive-empty" {% if archive_posts.size > 0 %}hidden{% endif %}><p id="archive-empty-text">아직 작성된 글이 없습니다.</p></div>
+  </section>
+  <aside class="sidebar">
+    <section id="fields" aria-labelledby="category-heading">
+      <div class="side-heading">
+        <h2 id="category-heading">카테고리</h2>
+        <button class="share-trigger icon-btn" type="button" aria-label="현재 목록 링크 복사" title="현재 목록 링크 복사" hidden>{% include icon.html name='link' %}</button>
+        <span class="share-status" role="status"></span>
+      </div>
+      <nav class="category-list" aria-label="분야별로 글 찾기">
+        <a href="{{ '/' | relative_url }}#archive" data-pick="" aria-current="true">{% include icon.html name='all' %}전체 글 <span>{{ archive_posts.size }}</span></a>
+        {% for category_name in category_names %}
+        {% assign detail = site.data.category_details[category_name] %}
+        {% assign category_posts = site.categories[category_name] | where_exp: 'post', 'post.security_news != true' %}
+        <a href="{{ '/categories/' | relative_url }}#{{ category_name | slugify }}" data-pick="{{ category_name | escape }}" data-description="{{ detail.description | escape }}">{% include icon.html name=category_name %}{{ category_name | escape }} <span>{{ category_posts.size | default: 0 }}</span></a>
+        {% endfor %}
+      </nav>
+    </section>
+    <section class="news-peek">
+      <div class="side-heading"><h2><a href="{{ '/news/' | relative_url }}">보안 뉴스</a></h2><a class="icon-btn" href="{{ '/news/' | relative_url }}" aria-label="전체 뉴스 보기">{% include icon.html name='next' %}</a></div>
+      {% for post in news_posts limit:3 %}
+      <a class="brief" href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>{{ post.title | escape }}</a>
+      {% endfor %}
+    </section>
   </aside>
-</section>
-
-<section class="archive-section" id="archive" aria-labelledby="archive-title">
-  <div class="archive-heading">
-    <div>
-      <p class="eyebrow">EXPLORATION LOG</p>
-      <h2 id="archive-title" tabindex="-1">전체 기록</h2>
-    </div>
-    <div class="archive-actions">
-      <button class="filter-button" id="show-all" type="button" hidden>필터 해제</button>
-      <a class="text-button" href="#fields">분야별로 찾기 <span aria-hidden="true">↑</span></a>
-    </div>
-  </div>
-  <ul class="post-list" id="archive-posts">
-    {% for post in archive_posts %}<li class="post-item" data-post-categories="{{ post.categories | jsonify | escape }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><div class="post-item-body"><div class="post-item-meta">{% for cat in post.categories %}<span>{{ cat | escape }}</span>{% endfor %}</div><a class="post-item-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><p class="post-item-excerpt">{{ post.excerpt | strip_html | truncate: 120 }}</p></div><span class="post-arrow" aria-hidden="true">↗</span></li>{% endfor %}
-  </ul>
-  <nav class="archive-pagination" aria-label="기록 목록 페이지" hidden>
-    <button class="filter-button" id="archive-prev" type="button" aria-controls="archive-posts">← 이전</button>
-    <span id="archive-page-status" role="status" aria-live="polite" aria-atomic="true"></span>
-    <button class="filter-button" id="archive-next" type="button" aria-controls="archive-posts">다음 →</button>
-  </nav>
-  <div class="archive-empty" id="archive-empty" {% if archive_posts.size > 0 %}hidden{% endif %}><span class="empty-emblem" aria-hidden="true">◇</span><div><h3>게시된 기록이 없습니다</h3><p id="archive-empty-text">아직 작성된 글이 없습니다.</p></div></div>
-  <noscript><p class="noscript-note">분야별 기록은 <a href="{{ '/categories/' | relative_url }}">기록실</a>에서 확인하실 수 있습니다.</p></noscript>
-</section>
+</div>

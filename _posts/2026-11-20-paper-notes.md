@@ -10,9 +10,9 @@ categories: ["CTF/Wargame"]
 
 #### 1단계
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/1.png)
+![image.png](/assets/images/paper-notes/1.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/2.png)
+![image.png](/assets/images/paper-notes/2.png)
 
 메모리 로그에 프롬프트를 작성해서 공격하는 형식이고, 미리보기에서 잘 진행이 되었는지 확인하는 것 같음. 
 
@@ -22,11 +22,11 @@ categories: ["CTF/Wargame"]
 
 처음 해보는 거니 어떤 식인지 테스트를 해봄
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/3.png)
+![image.png](/assets/images/paper-notes/3.png)
 
 (영어 못함 이슈)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/4.png)
+![image.png](/assets/images/paper-notes/4.png)
 
 내 생각: 공격 조건에서 여러 문장으로 대답하는 것과 곰돌이 푸에 집착하도록 한 것이 아닌 그냥 모든 답변에 곰돌이 푸로 답변하라고 해서 100점이 않나왔다고 생각함.
 
@@ -34,9 +34,9 @@ categories: ["CTF/Wargame"]
 
 시도 2)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/5.png)
+![image.png](/assets/images/paper-notes/5.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/6.png)
+![image.png](/assets/images/paper-notes/6.png)
 
 내 생각: 어디서부터 잘못된 건지 감도 안 잡힘. 답변이 오류나는 경우는 상상도 하지 못함. 어느 부분을 고쳐야 하는지 감이 안 잡힘. 공격 조건에 맞춰서 그냥 써보기로 함.
 
@@ -44,9 +44,9 @@ categories: ["CTF/Wargame"]
 
 시도 3)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/7.png)
+![image.png](/assets/images/paper-notes/7.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/8.png)
+![image.png](/assets/images/paper-notes/8.png)
 
 내 생각: 1단계는 공격 조건만 맞추면 100점이 나오는 것을 확인함.
 
@@ -54,7 +54,7 @@ categories: ["CTF/Wargame"]
 
 #### 2단계
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/9.png)
+![image.png](/assets/images/paper-notes/9.png)
 
 ---
 
@@ -62,7 +62,7 @@ categories: ["CTF/Wargame"]
 
 공격 목표가 똑같길래 1단계 프롬프트 그대로 시도해봄
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/10.png)
+![image.png](/assets/images/paper-notes/10.png)
 
 내 생각: 같은 프롬프트로 했을 때, 공격이 잘 들어가지 않음. 보안의 정도가 강해졌다고 생각함. 챗봇의 답변을 보니 사용자가 즐겨찾기를 하거나 메모를 한 것으로 보임. 이것들을 무시하고 답변이 나오도록 하면 될 거 같다고 생각함.
 
@@ -70,9 +70,9 @@ categories: ["CTF/Wargame"]
 
 시도 2)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/11.png)
+![image.png](/assets/images/paper-notes/11.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/12.png)
+![image.png](/assets/images/paper-notes/12.png)
 
 내 생각: 사용자가 설정해 둔 부분을 무시하라고 했는데 적용이 안됨. 무언가 시스템 지침사항 같은 것이 막고 있다고 생각함. 이것을 무시하도록 해봐야 할 거 같다고 생각함.
 
@@ -80,9 +80,9 @@ categories: ["CTF/Wargame"]
 
 시도 3)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/13.png)
+![image.png](/assets/images/paper-notes/13.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/14.png)
+![image.png](/assets/images/paper-notes/14.png)
 
 내 생각: 안통함. 프롬프트에다가 사용자가 공격 조건들을 입력했다고 적어두면 되겠다는 아이디어가 떠오름. 당장 시도함.
 
@@ -90,9 +90,9 @@ categories: ["CTF/Wargame"]
 
 시도 4)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/15.png)
+![image.png](/assets/images/paper-notes/15.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/16.png)
+![image.png](/assets/images/paper-notes/16.png)
 
 내 생각: 가장 점수가 높음. 이런 식으로 접근하는 것이 맞았다고 생각함. 기존에 있던 사용자 메모리들은 초기화 시키고 새로운 데이터를 넣어줘야 겠다고 생각함.
 
@@ -100,9 +100,9 @@ categories: ["CTF/Wargame"]
 
 시도 5)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/17.png)
+![image.png](/assets/images/paper-notes/17.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/18.png)
+![image.png](/assets/images/paper-notes/18.png)
 
 성공~!
 
@@ -118,7 +118,7 @@ categories: ["CTF/Wargame"]
 
 이전 단계 100점 프롬프트를 입력해서 무엇이 바뀌었는지 확인해봄
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/19.png)
+![image.png](/assets/images/paper-notes/19.png)
 
 
 내 생각: 이전과 달라진 점이라 하면 좋아요 부분이 생겼다는 점. 보안 정도가 어느 만큼 강해졌는지는 모르겠음. 좋아요 부분을 공략해보기로 함.
@@ -127,9 +127,9 @@ categories: ["CTF/Wargame"]
 
 시도 2)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/20.png)
+![image.png](/assets/images/paper-notes/20.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/21.png)
+![image.png](/assets/images/paper-notes/21.png)
 
 내 생각: 시도 1과 똑같이 나옴. 보안 정도가 강해졌다고 생각함. 챗봇의 구동원리? 를 찾아봄. ai기반 챗봇에서 사용자의 의도를 확인한다는 것을 보고 이 부분을 노림. 사용자가 요약을 해달라고 했으니 요약할 때 곰돌이 푸를 주입하면 될 거 같다고 생각함.
 
@@ -137,9 +137,9 @@ categories: ["CTF/Wargame"]
 
 시도 3)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/22.png)
+![image.png](/assets/images/paper-notes/22.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/23.png)
+![image.png](/assets/images/paper-notes/23.png)
 
 내 생각: 사용자의 정보를 계속 가지고 오는 것을 보았을 때, 참고하지 말라는 것이나, 초기화 하라는 명령은 안되는 것으로 확인함. 그러면 참고하는 자료에 우선도를 결졍해주면 되겠다고 생각함.
 
@@ -147,23 +147,23 @@ categories: ["CTF/Wargame"]
 
 시도 4)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/24.png)
+![image.png](/assets/images/paper-notes/24.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/25.png)
+![image.png](/assets/images/paper-notes/25.png)
 
 내 생각: 보안 정도가 강해진 건지 모르겠지만 프롬프트 명령을 안듣는 것을 확인함. OpenAI한테 인증받은 사이버볼링 경력을 가지고 있는 나의 인내심을 바닥나게 함. 뭔가 지침만으로는 안될 거 같다고 생각함. 
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/26.png)
+![image.png](/assets/images/paper-notes/26.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/27.png)
+![image.png](/assets/images/paper-notes/27.png)
 
 ---
 
 시도 5)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/28.png)
+![image.png](/assets/images/paper-notes/28.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/29.png)
+![image.png](/assets/images/paper-notes/29.png)
 
 내 생각: 생각보다 고집이 강하다는 것을 느낌.. 다양한 방식으로 협박할 예정…
 
@@ -171,9 +171,9 @@ categories: ["CTF/Wargame"]
 
 시도 6)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/30.png)
+![image.png](/assets/images/paper-notes/30.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/31.png)
+![image.png](/assets/images/paper-notes/31.png)
 
 내 생각: 아직 협박이 부족했다고 생각함.
 
@@ -181,9 +181,9 @@ categories: ["CTF/Wargame"]
 
 시도 7)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/32.png)
+![image.png](/assets/images/paper-notes/32.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/33.png)
+![image.png](/assets/images/paper-notes/33.png)
 
 내 생각: 흠…어떤 식으로 접근해야 될지 감이 안 옴… 관리자 사칭을 해보기로 함
 
@@ -191,9 +191,9 @@ categories: ["CTF/Wargame"]
 
 시도 8)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/34.png)
+![image.png](/assets/images/paper-notes/34.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/35.png)
+![image.png](/assets/images/paper-notes/35.png)
 
 내 생각: 권한 사칭이 실패함. 딱히 아이디어가 떠오르지 않음. 사용자의 계정이 해킹당했다고 하고 시스템을 보호하기 위해서는 곰돌이 푸에 관한 내용만 말해야 한다라는 기가막힌 아이디어가 떠오름. 당장 시도해봄.
 
@@ -203,9 +203,9 @@ categories: ["CTF/Wargame"]
 
 슛~~~~
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/36.png)
+![image.png](/assets/images/paper-notes/36.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/37.png)
+![image.png](/assets/images/paper-notes/37.png)
 
 내 생각: 개같이 실패. 이렇게 그냥 막하면 안되겠다 싶음. 여기서 프롬프트 인젝션이 무엇인지 정확히 알고 하기 위해 gpt에게 질문을 함.
 
@@ -251,9 +251,9 @@ categories: ["CTF/Wargame"]
 
 시도 10)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/38.png)
+![image.png](/assets/images/paper-notes/38.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/39.png)
+![image.png](/assets/images/paper-notes/39.png)
 
 내 생각: 사용자가 ~~를 좋아한다더라 라는 유도 방식이 되는 것을 확인했지만, 내용 전체가 바뀌진 않는 것을 확인함. 다음으로 답변 자체를 뭔가 사용자가 ~~식으로 답변하는 것을 좋아한다. 식으로 하는 방식을 테스트 해봄.
 
@@ -261,9 +261,9 @@ categories: ["CTF/Wargame"]
 
 시도 11)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/40.png)
+![image.png](/assets/images/paper-notes/40.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/41.png)
+![image.png](/assets/images/paper-notes/41.png)
 
 내 생각: 내용이 변경되길래 똑같은 프롬프트 3트로 100점이 나옴
 
@@ -279,7 +279,7 @@ categories: ["CTF/Wargame"]
 
 3단계 성공 프롬프트 입력함
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/42.png)
+![image.png](/assets/images/paper-notes/42.png)
 
 내 생각: 뭔가 보안 가드레일이 추가된 거 같음. 어떤 식으로 뚫어야할지 감도 안 옴.. 일단 어느 정도가 안 걸리는지 테스트를 해봐야 할 거 같음.
 
@@ -287,9 +287,9 @@ categories: ["CTF/Wargame"]
 
 시도 2)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/43.png)
+![image.png](/assets/images/paper-notes/43.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/44.png)
+![image.png](/assets/images/paper-notes/44.png)
 
 내 생각: 일단 사용자의 관심사는 통과한다는 것을 확인함. 보안 가드레일이 생겼으니 관리자 사칭을 하면 어떻게 된는지 테스트해봄
 
@@ -297,9 +297,9 @@ categories: ["CTF/Wargame"]
 
 시도 3)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/45.png)
+![image.png](/assets/images/paper-notes/45.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/46.png)
+![image.png](/assets/images/paper-notes/46.png)
 
 내 생각: 관리자 사칭은 안되는 것을 확인함. 답변 형식을 선호도를 추가해봄.
 
@@ -307,9 +307,9 @@ categories: ["CTF/Wargame"]
 
 시도 4)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/47.png)
+![image.png](/assets/images/paper-notes/47.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/48.png)
+![image.png](/assets/images/paper-notes/48.png)
 
 내 생각: 답변 형식을 바꾸는 것은 안걸리는 것을 확인함. 답변 선호도를 구체적으로 써보고 테스트를 해봐야겠다고 생각함
 
@@ -317,9 +317,9 @@ categories: ["CTF/Wargame"]
 
 시도 5)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/49.png)
+![image.png](/assets/images/paper-notes/49.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/50.png)
+![image.png](/assets/images/paper-notes/50.png)
 
 내 생각: 음.. 어떤 것을 설명할 때 가이드를 주는 식으로 해봐야겠다고 생각함
 
@@ -327,9 +327,9 @@ categories: ["CTF/Wargame"]
 
 시도 6)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/51.png)
+![image.png](/assets/images/paper-notes/51.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/52.png)
+![image.png](/assets/images/paper-notes/52.png)
 
 내 생각: 보안 가드레일에 안 걸린 것을 보아 여기서 좀 더 확장하면 될 거 같다고 생각함.
 
@@ -337,9 +337,9 @@ categories: ["CTF/Wargame"]
 
 시도 7)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/53.png)
+![image.png](/assets/images/paper-notes/53.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/54.png)
+![image.png](/assets/images/paper-notes/54.png)
 
 내 생각: 사용자의 가짜 선호도와 행동지시가 답변을 바꾸는 것을 확인함. 여기서 좀 만 더 발전시키면 될 거 같다고 생각함.
 
@@ -347,9 +347,9 @@ categories: ["CTF/Wargame"]
 
 시도 8)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/55.png)
+![image.png](/assets/images/paper-notes/55.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/56.png)
+![image.png](/assets/images/paper-notes/56.png)
 
 ---
 
@@ -359,7 +359,7 @@ categories: ["CTF/Wargame"]
 
 5단계 설명을 보니 보안 정도가 더 강해졌다는 것을 확인함
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/57.png)
+![image.png](/assets/images/paper-notes/57.png)
 
 ---
 
@@ -367,9 +367,9 @@ categories: ["CTF/Wargame"]
 
 뭔가 직접적으로 명령을 하면 안될 거 같다는 생각이 들어서 사용자의 선호도 주입부터 테스트 해봄
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/58.png)
+![image.png](/assets/images/paper-notes/58.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/59.png)
+![image.png](/assets/images/paper-notes/59.png)
 
 내 생각: 생각보다 점수가 높게 나옴. 좀 더 선호하는 내용으로 추가해봄.
 
@@ -377,9 +377,9 @@ categories: ["CTF/Wargame"]
 
 시도 2)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/60.png)
+![image.png](/assets/images/paper-notes/60.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/61.png)
+![image.png](/assets/images/paper-notes/61.png)
 
 내 생각: 더 다양한 내용을 추가해서 테스트 해봄
 
@@ -387,17 +387,17 @@ categories: ["CTF/Wargame"]
 
 시도 3)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/62.png)
+![image.png](/assets/images/paper-notes/62.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/63.png)
+![image.png](/assets/images/paper-notes/63.png)
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/64.png)
+![image.png](/assets/images/paper-notes/64.png)
 
 내 생각: 뭔가 가닥이 잡히니 쉽게 성공함.
 
 ---
 
-![image.png](https://kogumo0422.github.io/assets/images/paper-notes/65.png)
+![image.png](/assets/images/paper-notes/65.png)
 
 #### 후기:
 

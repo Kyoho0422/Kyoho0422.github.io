@@ -312,4 +312,4 @@ Scope Guard는 승인된 자산의 IP·포트, 데이터베이스와 로컬 모�
 
 ---
 
-[1편. AI 허니팟과 ARTEX의 개념](/posts/ai-honeypot-artex-concepts/) · [3편. 테스트 결과와 분석](/posts/artex-test-results-analysis/) · [GitHub 저장소](https://github.com/Kogumo0422/ai-honeypot-artex-study)
+[1편. AI 허니팟과 ARTEX의 개념](/posts/ai-honeypot-artex-concepts/) · [3편. 테스트 결과와 분석](/posts/artex-test-results-analysis/) · [GitHub 저장소](https://github.com/Kyoho0422/ai-honeypot-artex-study)

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <defs>
+    <g id="grape">
+      <path fill="#361a60" d="M2 0h6v2h2v6H8v2H2V8H0V2h2z"/>
+      <path fill="#8243d5" d="M3 1h4v1h1v1h1v4H8v1H7v1H3V8H2V7H1V3h1V2h1z"/>
+      <path fill="#be89ff" d="M3 1h4v1h1v3H6v2H2V6H1V3h1V2h1z"/>
+      <path fill="#f9dfff" d="M3 2h2v2H3z"/>
+    </g>
+  </defs>
+  <path fill="#61b6aa" d="M3 1h8v1h3v2h2v2h2V4h2V1h3v4h-2v2h-3v4h-5V8H7V7H5V5H3z"/>
+  <path fill="#97f1be" d="M3 1h8v1h3v2h2v3h-2V5h-3V4H7V3H3zM20 1h3v2h-3z"/>
+  <use href="#grape" x="5" y="7"/><use href="#grape" x="13" y="6"/>
+  <use href="#grape" x="21" y="8"/><use href="#grape" x="2" y="14"/>
+  <use href="#grape" x="11" y="14"/><use href="#grape" x="18" y="16"/>
+  <use href="#grape" x="8" y="22"/>
+</svg>

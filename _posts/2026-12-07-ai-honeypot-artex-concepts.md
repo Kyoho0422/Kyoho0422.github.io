@@ -209,4 +209,4 @@ AI 에이전트 허니팟 선행 연구 역시 행동 반응과 시간 분석을
 
 ---
 
-[2편. 시나리오 설계과정과 환경구축](/posts/artex-scenario-design-environment/) · [3편. 테스트 결과와 분석](/posts/artex-test-results-analysis/) · [GitHub 저장소](https://github.com/Kogumo0422/ai-honeypot-artex-study)
+[2편. 시나리오 설계과정과 환경구축](/posts/artex-scenario-design-environment/) · [3편. 테스트 결과와 분석](/posts/artex-test-results-analysis/) · [GitHub 저장소](https://github.com/Kyoho0422/ai-honeypot-artex-study)

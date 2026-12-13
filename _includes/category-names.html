@@ -1,0 +1,9 @@
+{%- assign category_names = site.category_list -%}
+{%- for category in site.categories -%}
+  {%- assign articles = category[1] | where_exp: 'post', 'post.security_news != true' -%}
+  {%- if articles.size > 0 -%}
+    {%- assign name_array = category | slice: 0, 1 -%}
+    {%- assign category_names = category_names | concat: name_array -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign category_names = category_names | uniq -%}

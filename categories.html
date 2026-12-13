@@ -3,19 +3,37 @@ layout: default
 title: 기록실
 permalink: /categories/
 ---
-{% assign category_names = site.category_list %}
-{% for category in site.categories %}
-  {% assign category_posts = category[1] | where_exp: 'post', 'post.security_news != true' %}
-  {% if category_posts.size > 0 %}
-    {% assign category_name_array = category | slice: 0, 1 %}
-    {% assign category_names = category_names | concat: category_name_array %}
-  {% endif %}
-{% endfor %}
-{% assign category_names = category_names | uniq %}
-<div class="page-container">
-  <header class="page-heading"><p class="eyebrow">THE ARCHIVES</p><h1>코구모의 기록실</h1><p>보안 실습과 학습 기록을 분야별로 찾아볼 수 있습니다.</p></header>
-  <nav class="catalog-grid" aria-label="분야별 기록 바로가기">{% for category_name in category_names %}{% assign detail = site.data.category_details[category_name] %}{% assign skin = detail.skin | default: 0 %}{% assign category_posts = site.categories[category_name] | where_exp: 'post', 'post.security_news != true' %}<a class="catalog-card" href="#{{ category_name | slugify }}"><img src="{{ '/assets/images/champions/portrait-' | append: skin | append: '.webp' | relative_url }}" alt="" width="160" height="180" loading="lazy"><span class="catalog-caption"><span class="micro">{{ detail.english | default: 'ARCHIVE' }}</span><strong>{{ category_name | escape }}</strong><span class="count">{{ category_posts.size | default: 0 }}개의 기록</span></span></a>{% endfor %}</nav>
-  {% for category_name in category_names %}{% assign category_posts = site.categories[category_name] | where_exp: 'post', 'post.security_news != true' %}
-  <section class="category-group" id="{{ category_name | slugify }}"><div class="category-group-heading"><h2>{{ category_name | escape }} <span class="count">{{ category_posts.size | default: 0 }}개</span></h2><a class="text-button" href="{{ '/' | relative_url }}?category={{ category_name | url_encode }}#archive">선택 화면에서 보기 ↗</a></div>
-  {% if category_posts.size > 0 %}<ul class="post-list">{% for post in category_posts %}<li class="post-item"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><a class="post-item-title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span class="post-arrow" aria-hidden="true">↗</span></li>{% endfor %}</ul>{% else %}<p class="empty-state">아직 작성된 글이 없습니다.</p>{% endif %}</section>{% endfor %}
+{% include category-names.html %}
+<div class="page-container catalog">
+  <header class="page-heading">
+    <p class="eyebrow">ARCHIVE</p>
+    <h1>기록실</h1>
+    <p>보안 실습과 학습 기록을 분야별로 찾아볼 수 있습니다.</p>
+  </header>
+  <nav class="catalog-grid" aria-label="분야별 기록 바로가기">
+    {% for category_name in category_names %}
+      {% assign category_posts = site.categories[category_name] | where_exp: 'post', 'post.security_news != true' %}
+      <a href="#{{ category_name | slugify }}">{% include icon.html name=category_name %}{{ category_name | escape }}<span class="count">{{ category_posts.size | default: 0 }}</span></a>
+    {% endfor %}
+  </nav>
+  {% for category_name in category_names %}
+    {% assign category_posts = site.categories[category_name] | where_exp: 'post', 'post.security_news != true' %}
+    {% assign detail = site.data.category_details[category_name] %}
+    <section class="category-group" id="{{ category_name | slugify }}">
+      <div class="side-heading">
+        <h2>{{ category_name | escape }}</h2>
+        <a class="text-button" href="{{ '/' | relative_url }}?category={{ category_name | url_encode }}#archive">목록으로 보기 ↗</a>
+      </div>
+      <p>{{ detail.description }}</p>
+      {% if category_posts.size > 0 %}
+        <ul class="post-list category-entries">
+          {% for post in category_posts %}
+          <li><a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>{{ post.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">아직 작성된 글이 없습니다.</p>
+      {% endif %}
+    </section>
+  {% endfor %}
 </div>

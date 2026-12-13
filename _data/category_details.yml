@@ -1,36 +1,24 @@
 개발:
-  skin: 19
   english: DEVELOPMENT
   subtitle: 구현 과정과 기술적 선택
   description: 프로젝트를 만들며 내린 설계 결정과 해결한 문제를 기록합니다.
-  skin_name: 비전 마법사 코그모
 CTF/Wargame:
-  skin: 28
   english: CTF / WARGAME
   subtitle: 풀이 과정과 배운 점
   description: CTF와 워게임에서 확인한 취약점과 풀이 과정을 정리합니다.
-  skin_name: 꿀잼 코그모
 Bug Bounty:
-  skin: 46
   english: BUG BOUNTY
   subtitle: 취약점 분석과 검증
   description: 취약점이 발생하는 조건과 재현 과정에서 배운 점을 정리합니다.
-  skin_name: 전설의 산수화 코그모
 블로그/기술문서:
-  skin: 9
   english: TECH NOTES
   subtitle: 기술 문서를 읽고 검증한 내용
   description: 문서에서 배운 개념과 직접 확인한 예제를 기록합니다.
-  skin_name: 코그멍
 논문/컨퍼런스:
-  skin: 65
   english: RESEARCH
   subtitle: 보안 연구와 발표
   description: 논문과 발표의 주요 내용과 추가로 확인할 질문을 정리합니다.
-  skin_name: 프레스티지 클래식 코그모 남작
 공모전/자격증:
-  skin: 37
   english: CHALLENGES
   subtitle: 준비 과정과 결과
   description: 공모전과 자격증을 준비하며 실습한 내용과 배운 점을 기록합니다.
-  skin_name: 찌릿 코그모

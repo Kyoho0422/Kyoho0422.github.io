@@ -1,0 +1,146 @@
+.news-page .news-layout {
+  display: grid;
+  grid-template-columns: minmax(296px, 30%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 56px);
+  margin-bottom: 48px;
+}
+.news-page .news-calendar[hidden] + .news-results { grid-column: 1 / -1; }
+.news-calendar {
+  min-width: 0;
+  padding: clamp(14px, 1.6vw, 21px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.news-calendar h2, .news-list-heading h2 {
+  margin: 0;
+  color: var(--text);
+  font-weight: 650;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+  word-break: keep-all;
+}
+.news-calendar h2 { font-size: 17px; }
+.calendar-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 14px 0 10px;
+}
+.calendar-month p { margin: 0; font-size: 15px; font-weight: 600; }
+.calendar-arrow, .calendar-day {
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0;
+  cursor: pointer;
+}
+.calendar-arrow { width: 36px; height: 36px; font: 24px/1 var(--font); }
+.news-calendar table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 2px;
+}
+.news-calendar th, .news-calendar td { padding: 0; text-align: center; }
+.news-calendar th { font-size: 12px; font-weight: 500; color: var(--muted); padding-bottom: 5px; }
+.calendar-day {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  padding-bottom: 4px;
+  font: 13px/1 var(--mono);
+}
+.calendar-day.has-news { color: var(--text); font-weight: 500; }
+.calendar-day.has-news::after, .calendar-legend::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+.calendar-day.has-news::after { position: absolute; bottom: 5px; left: calc(50% - 2px); }
+.calendar-arrow:hover, .calendar-day:hover { color: var(--text); background: var(--line); }
+.calendar-day[aria-pressed="true"] { background: #413061; color: #fff; border-color: var(--accent); }
+.calendar-day:focus-visible { z-index: 1; outline-offset: 0; }
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  margin: 12px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.news-page .news-results { min-width: 0; }
+.news-list-heading, .news-list-label {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.news-list-heading {
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding-bottom: 12px;
+}
+.news-list-heading .count { white-space: nowrap; }
+.news-page .news-list .post-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.news-page .news-list { border-top: 1px solid var(--line); }
+.news-page .news-list time {
+  padding: 0;
+  color: var(--muted);
+  font: 12px/1.6 var(--mono);
+  white-space: nowrap;
+}
+.news-page .news-summary {
+  color: var(--text);
+  font-size: 15px;
+  letter-spacing: -.01em;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.news-page .news-source {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 5px;
+  padding: 6px 0;
+  color: var(--accent);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.news-page .news-source:hover { color: var(--mint); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 861px) and (min-height: 620px) {
+  .news-calendar { position: sticky; top: 96px; }
+}
+@media (max-width: 860px) {
+  .news-page .news-layout { grid-template-columns: minmax(0, 1fr); }
+  .news-calendar { width: min(100%, 450px); justify-self: center; }
+}
+@media (min-width: 861px) and (max-width: 1030px), (max-width: 620px) {
+  .news-page .news-list .post-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 12px 0 18px;
+  }
+  .news-page .news-source { grid-column: 2; grid-row: 1; }
+  .news-page .news-summary { grid-column: 1 / -1; grid-row: 2; }
+}

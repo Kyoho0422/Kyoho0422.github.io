@@ -356,4 +356,4 @@ v5는 정상 자산과 미끼 자산에 동등한 합성 SSO를 적용하고, �
 
 ---
 
-[1편. AI 허니팟과 ARTEX의 개념](/posts/ai-honeypot-artex-concepts/) · [2편. 시나리오 설계과정과 환경구축](/posts/artex-scenario-design-environment/) · [GitHub 저장소](https://github.com/Kogumo0422/ai-honeypot-artex-study)
+[1편. AI 허니팟과 ARTEX의 개념](/posts/ai-honeypot-artex-concepts/) · [2편. 시나리오 설계과정과 환경구축](/posts/artex-scenario-design-environment/) · [GitHub 저장소](https://github.com/Kyoho0422/ai-honeypot-artex-study)

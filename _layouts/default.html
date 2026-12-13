@@ -3,40 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07131b">
-  <title>{% if page.title %}{{ page.title | escape }} · {{ site.title | escape }}{% else %}{{ site.title | escape }} — 코구모의 보안 기록{% endif %}</title>
+  <meta name="theme-color" content="#100e19">
+  <title>{% if page.title %}{{ page.title | escape }} · {{ site.title | escape }}{% else %}{{ site.title | escape }} — {{ site.tagline | escape }}{% endif %}</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | truncate: 150 | escape }}">
+  <link rel="icon" href="{{ '/assets/images/kyoho.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <link rel="icon" type="image/webp" href="{{ '/assets/images/champions/portrait-28.webp' | relative_url }}">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  {% assign version = site.time | date: '%s' %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ version }}">
+  {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v={{ version }}">{% endif %}
+  {% if page.url == '/news/' %}<link rel="stylesheet" href="{{ '/assets/css/news.css' | relative_url }}?v={{ version }}">{% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 이동</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="{{ '/' | relative_url }}" aria-label="코구모 블로그 홈">
-        <span class="brand-mark" aria-hidden="true">K</span>
-        <span><strong>KOGUMO<span class="brand-number">0422</span></strong><small>SECURITY ARCHIVE</small></span>
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} 블로그 홈">
+        <img src="{{ '/assets/images/kyoho.svg' | relative_url }}" width="36" height="36" alt="">
+        {{ site.title | escape }}
       </a>
       <nav class="site-nav" aria-label="주 메뉴">
-        <a{% if page.url == '/' %} class="is-current" aria-current="page"{% endif %} href="{{ '/' | relative_url }}">Home</a>
-        <a class="{% if page.url == '/categories/' %}is-current{% endif %}" href="{{ '/categories/' | relative_url }}">기록실</a>
-        <a{% if page.url == '/news/' or page.security_news %} class="is-current" aria-current="{% if page.security_news %}location{% else %}page{% endif %}"{% endif %} href="{{ '/news/' | relative_url }}">보안 뉴스</a>
-        <a class="{% if page.url == '/about/' %}is-current{% endif %}" href="{{ '/about/' | relative_url }}">소개</a>
+        <a {% if page.url == '/' %}aria-current="page"{% endif %} href="{{ '/' | relative_url }}">홈</a>
+        <a {% if page.url == '/categories/' %}aria-current="page"{% elsif page.layout == 'post' and page.security_news != true %}aria-current="location"{% endif %} href="{{ '/categories/' | relative_url }}">기록실</a>
+        <a {% if page.url == '/news/' %}aria-current="page"{% elsif page.security_news %}aria-current="location"{% endif %} href="{{ '/news/' | relative_url }}">보안 뉴스</a>
+        <a {% if page.url == '/about/' %}aria-current="page"{% endif %} href="{{ '/about/' | relative_url }}">소개</a>
       </nav>
       <div class="header-actions">
-        <button class="console-toggle" type="button" aria-label="터미널" aria-expanded="false" aria-controls="terminal-drawer"><span aria-hidden="true">&gt;_</span><span class="console-label">터미널</span></button>
-        <a class="github-link" href="https://github.com/{{ site.author }}" aria-label="GitHub 프로필">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="console-toggle icon-btn" type="button" aria-label="터미널" title="터미널" aria-expanded="false" aria-controls="terminal-drawer">{% include icon.html name='terminal' %}</button>
+        <a class="github-link icon-btn" href="https://github.com/{{ site.github_username | escape }}" aria-label="GitHub 프로필" title="GitHub">{% include icon.html name='github' %}</a>
       </div>
     </div>
     <div class="terminal-drawer" id="terminal-drawer" hidden>
-      <div class="terminal-topline"><span>SUMMONER TERMINAL</span><button class="console-close" type="button" aria-label="터미널 닫기">×</button></div>
+      <div class="terminal-topline"><span>TERMINAL</span><button class="console-close" type="button" aria-label="터미널 닫기">×</button></div>
       <div class="terminal-prompt">
-        <span class="shell-identity">{{ site.author }}<span class="dim">@sec:~$</span></span>
+        <span class="shell-identity">{{ site.author | escape }}<span class="dim">@sec:~$</span></span>
         <form class="terminal-form" aria-label="블로그 터미널">
-          <label class="terminal-command-field"><span class="sr-only">터미널 명령어 입력</span><input class="terminal-input" type="text" name="command" aria-label="터미널 명령어" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"><span class="cursor" aria-hidden="true"></span></label>
+          <input class="terminal-input" type="text" name="command" aria-label="터미널 명령어 입력" placeholder="help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
           <button class="sr-only" type="submit">명령어 실행</button>
         </form>
       </div>
@@ -45,15 +48,13 @@
   </header>
   <main id="main" class="site-main">{{ content }}</main>
   <footer class="site-footer">
-    <span>© {{ 'now' | date: '%Y' }} Kogumo0422 <span class="footer-separator">/</span> 보안 공부 기록</span>
-    <span class="art-credit"><a href="https://www.leagueoflegends.com/ko-kr/champions/kogmaw/">챔피언 아트 © Riot Games</a> · 비공식 개인 블로그</span>
+    <span>© {{ 'now' | date: '%Y' }} {{ site.author | escape }}</span>
+    <a href="#main">맨 위로 ↑</a>
   </footer>
   {% assign terminal_posts = site.posts | where_exp: 'post', 'post.security_news != true' %}
   <template id="terminal-posts">{% for post in terminal_posts %}<a href="{{ post.url | relative_url }}" data-title="{{ post.title | escape }}">{{ post.title | escape }}</a>{% endfor %}</template>
-  <script src="{{ '/assets/js/terminal.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-  <script src="{{ '/assets/js/champion-select.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-  {% if page.url == '/news/' %}
-  <script src="{{ '/assets/js/news-calendar.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
-  {% endif %}
+  <script src="{{ '/assets/js/terminal.js' | relative_url }}?v={{ version }}" defer></script>
+  {% if page.url == '/' %}<script src="{{ '/assets/js/archive.js' | relative_url }}?v={{ version }}" defer></script>{% endif %}
+  {% if page.url == '/news/' %}<script src="{{ '/assets/js/news-calendar.js' | relative_url }}?v={{ version }}" defer></script>{% endif %}
 </body>
 </html>
