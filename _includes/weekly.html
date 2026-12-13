@@ -1,0 +1,72 @@
+<div class="weekly" id="weekly" hidden>
+  <template id="weekly-news">
+    {% for news in news_posts %}<a href="{{ news.url | relative_url }}" data-date="{{ news.date | date: '%Y-%m-%d' }}">{{ news.title | escape }}</a>{% endfor %}
+  </template>
+  <section class="kw-board" aria-label="주간 기록">
+    <div class="kw-vine">
+      <div class="kw-head">
+        <h2>주간 기록</h2>
+        <div class="kw-jump">
+          <button class="kw-back" type="button" aria-label="한 주 이전으로">{% include icon.html name='chevron' %}</button>
+          <div class="kh-month">
+            <button type="button" aria-expanded="false" class="kh-trigger" aria-controls="month-picker"><span></span>{% include icon.html name='chevron' %}</button>
+            <div class="kh-pop" id="month-picker" role="group" aria-label="월 선택" hidden>
+              <div class="kh-year">
+                <button type="button" aria-label="이전 연도">{% include icon.html name='chevron' %}</button>
+                <strong></strong>
+                <button type="button" aria-label="다음 연도">{% include icon.html name='chevron' %}</button>
+              </div>
+              <div class="kh-options"></div>
+            </div>
+          </div>
+          <button class="kw-fwd" type="button" aria-label="한 주 다음으로">{% include icon.html name='chevron' %}</button>
+        </div>
+      </div>
+      <div class="kh-log">
+        <div class="kh-gridhead" aria-hidden="true"><span>시작일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span><span>합계</span></div>
+        <div class="kh-rows" role="group" aria-label="주별 기록"></div>
+      </div>
+      <div class="kw-foot">
+        <div class="kh-keys">
+          <span><img alt="" src="{{ '/assets/images/kyoho.svg' | relative_url }}">글 발행</span>
+          <span><em aria-hidden="true"></em>뉴스만</span>
+        </div>
+        <button class="kw-recent" type="button" aria-label="최근 6주로 돌아가기">{% include icon.html name='recent' %}최근 6주</button>
+      </div>
+    </div>
+    <section class="kw-details" aria-label="선택한 주의 기록">
+      <div class="kw-heading" aria-live="polite" aria-atomic="true">
+        <h2 class="kw-selected"></h2>
+        <span class="kw-count"></span>
+      </div>
+      <div class="kw-articles"><ul></ul></div>
+      <div class="kw-press">
+        <div class="kw-heading">
+          <h3>보안 뉴스 <span></span></h3>
+          <button class="kw-open" type="button" aria-label="선택한 주의 보안 뉴스 모두 보기">모두 보기{% include icon.html name='next' %}</button>
+        </div>
+        <div class="kw-days" role="group" aria-label="뉴스가 올라온 날짜"></div>
+        <button type="button" class="kw-summary" aria-live="polite"></button>
+      </div>
+      <div class="kw-blank" hidden>
+        <img alt="" width="32" height="32" src="{{ '/assets/images/kyoho.svg' | relative_url }}">
+        <p>아직 올라온 기록이 없습니다.</p>
+        <button type="button">지난 기록 보기{% include icon.html name='next' %}</button>
+      </div>
+    </section>
+    <section class="kw-all" aria-label="한 주의 보안 뉴스" hidden>
+      <div class="kw-all-top">
+        <button class="kw-close" type="button">{% include icon.html name='next' %}주간 기록</button>
+        <h2>보안 뉴스 <span></span></h2>
+        <span class="kw-interval"></span>
+      </div>
+      <ol></ol>
+      <div class="kw-pages" hidden>
+        <button class="kw-newer" type="button" aria-label="앞 페이지">{% include icon.html name='chevron' %}</button>
+        <span aria-live="polite"></span>
+        <button class="kw-older" type="button" aria-label="다음 페이지">{% include icon.html name='chevron' %}</button>
+      </div>
+    </section>
+    <span class="kw-tip" hidden aria-hidden="true"></span>
+  </section>
+</div>

@@ -159,13 +159,12 @@ a:hover, button:not(:disabled):hover { color: var(--accent); }
 .entries li:nth-child(3n+3) .entry-art { background-color: var(--art-pink); }
 .entry-body { flex: 1; }
 .entry-meta { display: flex; gap: 8px 12px; font-size: 13px; align-items: center; flex-wrap: wrap; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
-.entry time, .brief time, .category-entries time { color: var(--muted); font: 12px/1.5 var(--mono); }
+.entry time, .category-entries time { color: var(--muted); font: 12px/1.5 var(--mono); }
 .entry-category + time::before { content: ""; background: #706581; display: inline-block; width: 3px; height: 3px; border-radius: 50%; vertical-align: middle; margin-right: 12px; }
 .entry-title { font-size: 20px; font-weight: 600; letter-spacing: -.025em; line-height: 1.4; }
 .entry .icon { color: #817995; transition: transform .18s; }
 .entry:hover .icon { transform: translateX(3px); color: var(--accent); }
 .sidebar section { padding: 18px 20px 20px; background: var(--panel); border-radius: 16px; border: 1px solid var(--line); }
-.sidebar section + section { margin-top: 24px; }
 .side-heading { position: relative; }
 .side-heading h2 { font-size: 19px; }
 .sidebar .side-heading { margin: 0 0 12px 5px; }
@@ -179,11 +178,6 @@ a:hover, button:not(:disabled):hover { color: var(--accent); }
 .category-list a:hover, .catalog-grid a:hover { background: var(--soft); color: var(--text); }
 .category-list a[aria-current] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .category-list a[aria-current] * { color: inherit; }
-.brief { display: block; padding: 14px 4px; font-size: 14px; color: var(--body-text); line-height: 1.65; }
-.brief + .brief { border-top: 1px solid var(--line); }
-.brief time { display: block; margin-bottom: 5px; }
-.brief:last-child { padding-bottom: 0; }
-.news-peek .side-heading { margin-bottom: 1px; }
 .archive-pagination { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 28px 0; color: var(--muted); font: 13px var(--mono); }
 .filter-info, .archive-empty { padding: 20px 0; font-size: 14px; color: var(--muted); }
 .filter-info p { margin: 0; }
@@ -276,7 +270,6 @@ a:hover, button:not(:disabled):hover { color: var(--accent); }
   .category-list .icon { display: none; }
   .catalog-grid { grid-template-columns: repeat(2, 1fr); }
   .entry-art { width: 64px; height: 64px; }
-  .sidebar .news-peek { padding: 16px 20px; margin-top: 12px; }
   .site-footer { margin-top: 40px; }
 }
 @media (max-width: 640px) {

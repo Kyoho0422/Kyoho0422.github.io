@@ -13,6 +13,10 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
   {% assign version = site.time | date: '%s' %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ version }}">
+  {% if page.url == '/' %}
+    <link rel="stylesheet" href="{{ '/assets/css/hero.css' | relative_url }}?v={{ version }}">
+    <link rel="stylesheet" href="{{ '/assets/css/weekly.css' | relative_url }}?v={{ version }}">
+  {% endif %}
   {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}?v={{ version }}">{% endif %}
   {% if page.url == '/news/' %}<link rel="stylesheet" href="{{ '/assets/css/news.css' | relative_url }}?v={{ version }}">{% endif %}
 </head>
@@ -64,7 +68,11 @@
   {% assign terminal_posts = site.posts | where_exp: 'post', 'post.security_news != true' %}
   <template id="terminal-posts">{% for post in terminal_posts %}<a href="{{ post.url | relative_url }}" data-title="{{ post.title | escape }}">{{ post.title | escape }}</a>{% endfor %}</template>
   <script src="{{ '/assets/js/terminal.js' | relative_url }}?v={{ version }}" defer></script>
-  {% if page.url == '/' %}<script src="{{ '/assets/js/archive.js' | relative_url }}?v={{ version }}" defer></script>{% endif %}
+  {% if page.url == '/' %}
+    <script src="{{ '/assets/js/archive.js' | relative_url }}?v={{ version }}" defer></script>
+    <script src="{{ '/assets/js/weekly.js' | relative_url }}?v={{ version }}" defer></script>
+    <script src="{{ '/assets/js/hero.js' | relative_url }}?v={{ version }}" defer></script>
+  {% endif %}
   {% if page.url == '/news/' %}<script src="{{ '/assets/js/news-calendar.js' | relative_url }}?v={{ version }}" defer></script>{% endif %}
   <script src="{{ '/assets/js/sparkles.js' | relative_url }}?v={{ version }}" defer></script>
 </body>

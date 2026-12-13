@@ -34,7 +34,19 @@ layout: default
     {% assign article_content = content | strip %}
     {% if article_content != '' %}<div class="post-content">{{ content }}</div>{% endif %}
   {% else %}
-    <div class="post-content">{{ content }}</div>
+    <div class="reading-progress" role="progressbar" aria-label="읽기 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span></span></div>
+    <div class="reading-body">
+      <aside class="reading-toc" aria-label="글 목차" hidden>
+        <div class="reading-toc-head">
+          <span>목차</span>
+          <span class="reading-percent" aria-hidden="true">0%</span>
+        </div>
+        <nav aria-label="본문 섹션"></nav>
+        <select aria-label="본문 섹션으로 이동"></select>
+      </aside>
+      <div class="post-content">{{ content }}</div>
+    </div>
+    <script src="{{ '/assets/js/reading.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
     {% if page.url == '/posts/fuzzing-and-fuzzer-overview/' %}
       <script src="{{ '/assets/js/glossary-jump.js' | relative_url }}" defer></script>
     {% endif %}
