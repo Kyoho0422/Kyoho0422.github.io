@@ -338,24 +338,82 @@
       }
     });
   }
+  // Both skyline paintings already contain a curl of steam. Rebuild just
+  // that sliver from adjacent foliage and bridge pixels once per theme.
+  const mugBackdrops = new WeakMap();
+  function mugBackdrop(img) {
+    if (mugBackdrops.has(img)) return mugBackdrops.get(img);
+    const tile = document.createElement('canvas');
+    tile.width = 64;
+    tile.height = 120;
+    const g = tile.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    const strip = (top, bottom, left, right, from, width = right-left, dy = 0) => {
+      g.drawImage(img, from, top+dy, width, bottom-top, left-1566, top-381, right-left, bottom-top);
+    };
+    // Follow the edge of the hill without copying the windows above it.
+    strip(382, 389, 1586, 1605, 1570, 14);
+    strip(389, 401, 1579, 1603, 1553);
+    strip(401, 407, 1578, 1608, 1545);
+    strip(407, 415, 1580, 1624, 1544, 34);
+    strip(415, 419, 1589, 1628, 1629, 32);
+    strip(419, 431, 1598, 1628, 1629);
+    strip(431, 437, 1589, 1628, 1629, 33);
+    strip(437, 442, 1577, 1626, 1542, 32);
+    strip(442, 447, 1572, 1627, 1542, 29);
+    strip(447, 456, 1569, 1606, 1542, 26);
+    strip(454, 469, 1569, 1602, 1550, 18);
+    strip(454, 475, 1602, 1626, 1627, 11);
+    strip(466, 475, 1574, 1604, 1549, 18);
+    // Continue the horizontal reflections up to, but not over, the rim.
+    strip(475, 482, 1579, 1619, 1622, 20, 1);
+    strip(482, 493, 1578, 1609, 1546);
+    strip(493, 500, 1583, 1601, 1564);
+    mugBackdrops.set(img, tile);
+    return tile;
+  }
+
   function steam(t) {
-    // Heights above the mug rim in the two illustrations.
-    const path = [1591,1593,1595,1602,1613,1619,1610,1593,1587,1590,1600,1611,1614,1600];
-    for (let strand = 0; strand < 2; strand++) {
-      for (let i = 0; i < 37; i++) {
-        const h = ((i*4 + t*34 + strand*74) % 148);
-        const u = h / 148;
-        const sample = h / 12;
-        const a = Math.floor(sample);
-        const x = path[a] + (path[a+1]-path[a])*(sample-a) +
-          (4 + u*9)*Math.sin(t*2.1 - u*7 + strand*2.6) - 8*strand;
-        const y = 504 - h;
-        const light = 0.57 + 0.43*Math.cos(u*9 - t*2.5 + strand*3);
-        ctx.globalAlpha = (day ? 0.58 : 0.42) * Math.sin(Math.PI*u) * light;
-        ctx.fillStyle = strand ? '#ffe4ea' : '#fffaff';
-        ctx.fillRect(4*Math.round(x/4),4*Math.round(y/4),strand ? 8 : 12,4);
+    ctx.save();
+    ctx.globalAlpha = 1;
+    ctx.drawImage(mugBackdrop(day ? images.day : images.night), 1566, 381);
+    const center = day ? 1592 : 1590;
+    // Sample the plume at fixed heights. Travel time carries each curl
+    // upward, leaving the base in the cup and the fading tip free to drift.
+    const smooth = v => {
+      const x = Math.max(0, Math.min(1, v));
+      return x*x*(3-2*x);
+    };
+    // Thin, pale edges around a warmer core keep the curls legible on
+    // the light skyline without hard jumps between adjacent pixel columns.
+    const band = (x,y,width,alpha) => {
+      ctx.globalAlpha = alpha*0.24;
+      ctx.fillRect(x-width*0.86, y, width*1.72, 3);
+      ctx.globalAlpha = alpha;
+      ctx.fillRect(x-width*0.5, y, width, 3);
+    };
+    ctx.fillStyle = day ? '#fff9ef' : '#ffd6f5';
+    for (let h = 0; h < 120; h += 3) {
+      const u = h / 120;
+      const time = t - (0.036*h + 0.000057*h*h);
+      const wave = 2.37*time + 0.4*Math.sin(time*1.28);
+      const curl = Math.sin(wave) + 0.33*Math.sin(1.17*time);
+      const x = center-4 + u*(7+6*Math.sin(t*0.72)) + smooth(h/32)*(5+8*u)*curl;
+      const pulse = 0.72 + 0.22*Math.sin(2.18*time) + 0.06*Math.cos(3.72*time);
+      const fade = smooth((h+2)/15)*(1-smooth((u-0.28)/0.72));
+      const width = (4.7+12*u)*(0.9+0.15*Math.cos(wave*2))*(0.6+0.58*pulse);
+      band(x,499-h,width,(day ? 0.88 : 0.58)*pulse*fade);
+
+      // A smaller eddy lifts off to the right and disperses before it
+      // reaches the treetops. Both wisps follow the same air current.
+      if (h < 78) {
+        const lift = 0.55+0.45*Math.sin(1.8*time+0.64);
+        const offset = 14 + 3.5*Math.sin(2.82*time+0.3) + 3*u;
+        const strength = smooth(h/18)*(1-smooth((h-18)/60));
+        band(x+offset,499-h,4+4*u,(day ? 0.53 : 0.36)*lift*strength);
       }
     }
+    ctx.restore();
   }
   // Both ears turn independently while the crown and roots stay anchored.
   // Draw a single stepped outline across the moving ear, with the rim facing
