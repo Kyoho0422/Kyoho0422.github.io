@@ -332,3 +332,39 @@ a:hover, button:not(:disabled):hover { color: var(--accent); }
   #fields h2 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   #fields .share-status { white-space: nowrap; z-index: 1; }
 }
+
+/* Short, non-interactive glints behind the grape cursor. */
+.cursor-sparkles {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+  --sparkle: #c490ff;
+  --sparkle-core: #f2daff;
+}
+[data-theme="light"] .cursor-sparkles {
+  --sparkle: #8744ea;
+  --sparkle-core: #c080ff;
+}
+.cursor-sparkles span {
+  position: absolute;
+  aspect-ratio: 1;
+  color: var(--sparkle);
+  filter: drop-shadow(0 0 2px currentColor);
+  animation: grape-glint 240ms ease-out both;
+}
+.cursor-sparkles span::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: radial-gradient(circle, var(--sparkle-core), currentColor 55%);
+  clip-path: polygon(50% 0, 61% 33%, 67% 39%, 100% 50%, 67% 61%, 61% 67%, 50% 100%, 39% 67%, 33% 61%, 0 50%, 33% 39%, 39% 33%);
+}
+@keyframes grape-glint {
+  0% { opacity: .5; transform: translate(-50%, -50%) scale(.58) rotate(-12deg); }
+  20% { opacity: 1; transform: translate(-50%, -60%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -105%) scale(.12) rotate(24deg); }
+}
