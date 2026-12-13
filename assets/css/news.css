@@ -64,8 +64,13 @@
   background: var(--mint);
 }
 .calendar-day.has-news::after { position: absolute; bottom: 5px; left: calc(50% - 2px); }
-.calendar-arrow:hover, .calendar-day:hover { color: var(--text); background: var(--line); }
-.calendar-day[aria-pressed="true"] { background: #413061; color: #fff; border-color: var(--accent); }
+.news-calendar :is(.calendar-arrow,.calendar-day):hover { color: var(--text); background: var(--soft); }
+.news-calendar .calendar-day[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--text);
+  border-color: var(--accent);
+  font-weight: 600;
+}
 .calendar-day:focus-visible { z-index: 1; outline-offset: 0; }
 .calendar-legend {
   display: flex;

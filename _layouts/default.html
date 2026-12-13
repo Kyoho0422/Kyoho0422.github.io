@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100e19">
+  <meta name="theme-color" content="#09090e">
+  <script>{% include theme.js %}</script>
   <title>{% if page.title %}{{ page.title | escape }} · {{ site.title | escape }}{% else %}{{ site.title | escape }} — {{ site.tagline | escape }}{% endif %}</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | truncate: 150 | escape }}">
   <link rel="icon" href="{{ '/assets/images/kyoho.svg' | relative_url }}" type="image/svg+xml">
@@ -30,6 +31,15 @@
         <a {% if page.url == '/about/' %}aria-current="page"{% endif %} href="{{ '/about/' | relative_url }}">소개</a>
       </nav>
       <div class="header-actions">
+        <button class="theme-toggle icon-btn" type="button" aria-label="라이트 모드로 전환" hidden>
+          <svg class="icon sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.4"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/>
+          </svg>
+          <svg class="icon moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 14.1A9.3 9.3 0 0 1 9.9 3a9.3 9.3 0 1 0 11 11.1Z"/>
+            <path d="m17 2.5.94 2.56L20.5 6l-2.56.94L17 9.5l-.94-2.56L13.5 6l2.56-.94Z" fill="currentColor" stroke-width=".7"/>
+          </svg>
+        </button>
         <button class="console-toggle icon-btn" type="button" aria-label="터미널" title="터미널" aria-expanded="false" aria-controls="terminal-drawer">{% include icon.html name='terminal' %}</button>
         <a class="github-link icon-btn" href="https://github.com/{{ site.github_username | escape }}" aria-label="GitHub 프로필" title="GitHub">{% include icon.html name='github' %}</a>
       </div>

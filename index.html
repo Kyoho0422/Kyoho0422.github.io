@@ -5,7 +5,6 @@ layout: default
 {% assign news_posts = site.posts | where_exp: 'post', 'post.security_news == true' %}
 {% include category-names.html %}
 <header class="hero">
-  <img src="{{ '/assets/images/kyoho-night.webp' | relative_url }}" fetchpriority="high" alt="" width="2172" height="724">
   <div class="hero-copy">
     <p class="eyebrow"><span aria-hidden="true">&gt;_</span> SECURITY NOTES</p>
     <h1><span>{{ site.author | escape }}</span>의 보안 기록</h1>
